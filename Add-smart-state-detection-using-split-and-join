@@ -1,0 +1,74 @@
+contact_1 = "John michael smith|3365551234|JSMITH@NCAT.EDU|123 main street, greensboro nc 27411"
+contact_2 = "sarah johnson|336-555-9876|sarah.johnshon@gmail.com|456 elm avenue, high point, nc 27265"
+contact_3 = "MIKE DAVIS|(336) 555-4567|mdavis123@students.ncat.edu|789 oak street greensboro nc 27410"
+
+contact_count = 0
+contactinfo = input("Enter contact information (format: name|phone|email|address): ")
+contactinfo = contactinfo.split("|")
+print()
+print()
+print("=== CONTACT DIRECTORY ===")
+print()
+name = contactinfo[0]
+phone = contactinfo[1]
+email = contactinfo[2]
+address = contactinfo[3]
+clean_name = name.title()
+digits_only = ""
+for char in phone:
+    if char.isdigit():
+        digits_only += char
+phone = digits_only
+clean_phone = f"({phone[:3]}) {phone[3:6]}-{phone[6:]}"
+clean_email = email.lower()
+clean_address = address.title()
+print("CONTACT 1:")
+print(f"{"Name:":9} {clean_name}")
+print(f"{"Phone:":9} {clean_phone}")
+print(f"{"Email:":9} {clean_email}")
+print(f"{"Address:":9} {clean_address}")
+contact_count += 1
+print()
+print("CONTACT 2:")
+contactinfo2 = input()
+contactinfo2 = contactinfo2.split("|")
+name2 = contactinfo2[0]
+phone2 = contactinfo2[1]
+email2 = contactinfo2[2]
+address2 = contactinfo2[3]
+clean_name2 = name2.title()
+digits_only2 = ""
+for char in phone2:
+    if char.isdigit():
+        digits_only2 += char
+phone2 = digits_only2
+clean_phone2 = f"({phone2[:3]}) {phone2[3:6]}-{phone2[6:]}"
+clean_email2 = email2.lower()
+clean_address2 = address2.title()
+print(f"{"Name:":9} {clean_name2}")
+print(f"{"Phone:":9} ({clean_phone2}")
+print(f"{"Email:":9} {clean_email2}")
+print(f"{"Address:":9} {clean_address2}")
+contact_count += 1
+print()
+print("=== DIRECTORY SUMMARY ===")
+print(f"Total contacts processed: {contact_count}")
+print()
+print("=== FORMATTED FOR PRINTING ===")
+name_parts = clean_name.split()
+if len(name_parts) >= 2:
+    first_name = name_parts[0]
+    last_name = " ".join(name_parts[1:])
+    reversed_name = f"{last_name}, {first_name}"
+else:
+    reversed_name = clean_name 
+
+name_parts2 = clean_name2.split()
+if len(name_parts2) >= 2:
+    first_name2 = name_parts2[0]
+    last_name2 = " ".join(name_parts2[1:]) 
+    reversed_name2 = f"{last_name2}, {first_name2}"
+else:
+    reversed_name2 = clean_name2
+print(f"{reversed_name:<30}{clean_phone:<20}{clean_email}")
+print(f"{reversed_name2:<30}{clean_phone2:<20}{clean_email2}")
