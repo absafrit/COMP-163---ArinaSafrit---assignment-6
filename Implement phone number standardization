@@ -1,0 +1,50 @@
+contact_1 = "John michael smith|3365551234|JSMITH@NCAT.EDU|123 main street, greensboro nc 27411"
+contact_2 = "sarah johnson|336-555-9876|sarah.johnshon@gmail.com|456 elm avenue, high point, nc 27265"
+contact_3 = "MIKE DAVIS|(336) 555-4567|mdavis123@students.ncat.edu|789 oak street greensboro nc 27410"
+
+contactinfo = input("Enter contact information (format: name|phone|email|address): ")
+contactinfo = contactinfo.split("|")
+print()
+print()
+print("=== CONTACT DIRECTORY ===")
+print()
+name = contactinfo[0]
+phone = contactinfo[1]
+email = contactinfo[2]
+address = contactinfo[3]
+clean_name = name.title()
+digits_only = ""
+for char in phone:
+    if char.isdigit():
+        digits_only += char
+clean_phone = digits_only
+clean_email = email.lower()
+clean_address = address.title()
+print("CONTACT 1:")
+print(f"{"Name:":9} {clean_name}")
+print(f"{"Phone:":9} ({clean_phone[:3]}) {clean_phone[3:6]}-{clean_phone[6:]}")
+print(f"{"Email:":9} {clean_email}")
+print(f"{"Address:":9} {clean_address}")
+print()
+print("CONTACT 2:")
+contactinfo2 = input()
+contactinfo2 = contactinfo2.split("|")
+name = contactinfo2[0]
+phone = contactinfo2[1]
+email = contactinfo2[2]
+address = contactinfo2[3]
+clean_name = name.title()
+digits_only = ""
+for char in phone:
+    if char.isdigit():
+        digits_only += char
+clean_phone = digits_only
+clean_email = email.lower()
+clean_address = address.title()
+print(f"{"Name:":9} {clean_name}")
+print(f"{"Phone:":9} ({clean_phone[:3]}) {clean_phone[3:6]}-{clean_phone[6:]}")
+print(f"{"Email:":9} {clean_email}")
+print(f"{"Address:":9} {clean_address}")
+
+
+
