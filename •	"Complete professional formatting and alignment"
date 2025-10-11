@@ -1,0 +1,74 @@
+#used chatGPT to help with formatting phone numbers and correcting my code
+
+contact_1 = "John michael smith|3365551234|JSMITH@NCAT.EDU|123 main street, greensboro nc 27411"
+contact_2 = "sarah johnson|336-555-9876|sarah.johnshon@gmail.com|456 elm avenue, high point, nc 27265"
+contact_3 = "MIKE DAVIS|(336) 555-4567|mdavis123@students.ncat.edu|789 oak street greensboro nc 27410"
+
+contacts = []
+contact_count = 0
+
+print("Enter contact information (format: name|phone|email|address):")
+print()
+print("=== CONTACT DIRECTORY ===")
+print()
+
+while True:
+    contactinfo = input()
+    if contactinfo.strip().upper() == "DONE":
+        break
+
+    parts = contactinfo.split("|")
+    if len(parts) != 4:
+        print("Invalid format. Please use: name|phone|email|address")
+        continue
+
+    
+    name_raw = parts[0].strip().title()
+    phone_raw = parts[1].strip()
+    email = parts[2].strip().lower()
+    address = parts[3].strip().title().replace(" Nc", " NC")
+
+    
+    digits_only = ''.join(char for char in phone_raw if char.isdigit())
+    if len(digits_only) == 10:
+        clean_phone = f"({digits_only[:3]}) {digits_only[3:6]}-{digits_only[6:]}"
+    else:
+        clean_phone = phone_raw 
+
+   
+    contact_count += 1
+    print(f"CONTACT {contact_count}:")
+    print(f"{'Name:':9} {name_raw}")
+    print(f"{'Phone:':9} {clean_phone}")
+    print(f"{'Email:':9} {email}")
+    print(f"{'Address:':9} {address}")
+    print()
+
+    
+    contacts.append({
+        "name": name_raw,
+        "phone": clean_phone,
+        "email": email
+    })
+
+
+print("=== DIRECTORY SUMMARY ===")
+print(f"Total contacts processed: {contact_count}")
+print()
+
+print("=== FORMATTED FOR PRINTING ===")
+for contact in contacts:
+    name_parts = contact["name"].split()
+    if len(name_parts) == 3:
+        first = name_parts[0]
+        middle = name_parts[1]
+        last = name_parts[2]
+        reversed_name = f"{last}, {first} {middle}"
+    elif len(name_parts) == 2:
+        first = name_parts[0]
+        last = name_parts[1]
+        reversed_name = f"{last}, {first}"
+    else:
+        reversed_name = contact["name"]
+
+    print(f"{reversed_name:<30}{contact['phone']:<20}{contact['email']}")
