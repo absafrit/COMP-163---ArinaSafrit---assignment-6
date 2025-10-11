@@ -1,3 +1,10 @@
+# arinasafrit_assignment_6.py 
+# Student: Arina Safrit 
+# Assignment 6: Contact Information Formatter 
+# Demonstrates mastery of string methods for data cleaning and formatting. 
+
+
+
 #used chatGPT to help with formatting phone numbers and correcting my code
 
 contact_1 = "John michael smith|3365551234|JSMITH@NCAT.EDU|123 main street, greensboro nc 27411"
